@@ -10,7 +10,9 @@
     "start": "cross-env NODE_ENV=production next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "backup": "tsx --env-file=.env scripts/backup.ts",
+    "restore-backup": "tsx --env-file=.env scripts/restore-backup.ts"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.1",

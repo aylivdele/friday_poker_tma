@@ -5,8 +5,11 @@ export async function register() {
     // Достижения — производные данные: пересчитываем их при старте,
     // чтобы после изменения правил сохранённый прогресс совпадал с текущей логикой
     const { recalculateAllAchievments } = await import('@/lib/achievments')
+    // Еженедельный бэкап базы в Telegram, если заданы получатели (BACKUP_TELEGRAM_RECIPIENTS)
+    const { startBackupSchedule } = await import('@/server/backup')
     runMigrations()
       .then(() => recalculateAllAchievments())
       .catch(e => console.error('Startup tasks failed', e))
+      .finally(() => startBackupSchedule())
   }
 }
