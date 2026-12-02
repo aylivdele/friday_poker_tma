@@ -25,6 +25,15 @@ export async function getDb(): Promise<MongoCollectionsWithClient> {
   return getCollections(db)
 }
 
+// Для скриптов: закрыть подключение, чтобы процесс завершился сам (process.exit на Windows роняет Node при открытых сокетах)
+export async function closeDb() {
+  if (_mongoClientPromise) {
+    await (await _mongoClientPromise).close()
+    _mongoClientPromise = undefined
+    db = null
+  }
+}
+
 export function getCollections(db: Db): MongoCollectionsWithClient {
   return {
     players: db.collection<Player>('players'),
